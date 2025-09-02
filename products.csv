@@ -1,0 +1,11 @@
+id,title,description,price,compare_at_price,image,tags
+SKU-2001,Mica Wireless Earbuds,Clear audio + ANC,2199,3199,assets/earbuds-1.jpg,audio;gadgets
+SKU-2002,Luma Smart Desk Lamp,Touch dimmer + USB-C,1499,1999,assets/lamp-1.jpg,home;lighting
+SKU-2003,Pulse Fitness Band,HR + SpO2 + sleep,2499,3299,assets/fitness-1.jpg,fitness;wearables
+SKU-2004,Zen Portable Charger,10000mAh slim power bank,999,1499,assets/placeholder.jpg,gadgets;power
+SKU-2005,Flex Phone Mount,360° adjustable car mount,399,699,assets/placeholder.jpg,gadgets;auto
+SKU-2006,Glow Makeup Mirror,LED dimmable vanity mirror,1299,1899,assets/placeholder.jpg,home;beauty
+SKU-2007,Sonic Toothbrush,2-minute timer,3 modes,899,1299,assets/placeholder.jpg,health;personal
+SKU-2008,Travel Organizer Bag,Waterproof tech pouch,699,999,assets/placeholder.jpg,travel;storage
+SKU-2009,Mini Projector,Portable 720p LED projector,3999,4999,assets/placeholder.jpg,home;entertainment
+SKU-2010,Smart Water Bottle,Hydration reminders + temp,1799,2299,assets/placeholder.jpg,fitness;gadgets

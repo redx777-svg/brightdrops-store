@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>GST Invoice - BrightDrops</title>
+<style>
+body{font-family:Arial, sans-serif; color:#222;}
+.container{max-width:800px;margin:20px auto;padding:20px;border:1px solid #eee}
+.header{display:flex;justify-content:space-between;align-items:center}
+.header .logo{font-weight:bold;color:#4f46e5}
+.table{width:100%;border-collapse:collapse;margin-top:20px}
+.table th, .table td{border:1px solid #ddd;padding:8px;text-align:left}
+.total{text-align:right;font-weight:bold}
+.small{font-size:12px;color:#666}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="logo">BrightDrops</div>
+      <div class="small">GSTIN: 07ABCDE1234F2Z5</div>
+      <div class="small">Address: Your Address Here</div>
+    </div>
+    <div>
+      <div>Invoice #: <strong id="inv_no">INV-001</strong></div>
+      <div>Date: <span id="inv_date"></span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px">
+    <strong>Bill To:</strong>
+    <div id="cust_name">Customer Name</div>
+    <div id="cust_address">Customer Address</div>
+    <div id="cust_gstin" class="small"></div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>#</th><th>Description</th><th>HSN</th><th>Qty</th><th>Rate (₹)</th><th>Amount (₹)</th></tr></thead>
+    <tbody id="items"></tbody>
+  </table>
+
+  <div style="margin-top:12px" class="total">
+    <div>Sub Total: ₹<span id="sub"></span></div>
+    <div>GST (<span id="gst_rate">18</span>%): ₹<span id="gst_amt"></span></div>
+    <div class="total">Total: ₹<span id="total"></span></div>
+  </div>
+
+  <p class="small">This is a system generated invoice. Reverse charge, export, and other special cases are not handled.</p>
+</div>
+<script>
+(function(){
+  const items = [{desc:'Aura Wireless Earbuds Pro',hsn:'8518',qty:1,rate:1999}];
+  let sub=0;
+  const tbody = document.getElementById('items');
+  items.forEach((it,i)=>{ const amt=it.qty*it.rate; sub+=amt; tbody.innerHTML += `<tr><td>${i+1}</td><td>${it.desc}</td><td>${it.hsn}</td><td>${it.qty}</td><td>${it.rate.toFixed(2)}</td><td>${amt.toFixed(2)}</td></tr>`; });
+  const gstRate=18; const gst = sub * gstRate/100; const total = sub + gst;
+  document.getElementById('sub').textContent = sub.toFixed(2);
+  document.getElementById('gst_amt').textContent = gst.toFixed(2);
+  document.getElementById('total').textContent = total.toFixed(2);
+  document.getElementById('inv_date').textContent = new Date().toLocaleDateString('en-IN');
+})();
+</script>
+</body>
+</html>
